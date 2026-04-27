@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NewStart Australia</title>
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- React and ReactDOM via CDN (development build) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen">
+    <div class="container mx-auto p-4">
+      <h1 class="text-3xl font-bold mb-4 text-center">NewStart Australia</h1>
+      <div id="root"></div>
+    </div>
+    <!-- Main React Script -->
+    <script type="text/javascript">
+      const { useState, useEffect } = React;
+
+      // Sample checklist data for Melbourne
+      const initialTasks = [
+        {
+          id: 1,
+          title: "Arrival Preparation",
+          description:
+            "Before you leave for Australia, make sure your passport and visa are valid, book your flights and accommodation and organise travel insurance. Carry your Confirmation of Enrolment (CoE) and visa documentation in your hand luggage. This task will help you get organised before you depart.",
+          requiredDocs: [
+            "Passport",
+            "Visa grant letter",
+            "Confirmation of Enrolment",
+            "Insurance documents"
+          ],
+          estimatedTime: "1–2 weeks before departure",
+          link: "https://www.studyaustralia.gov.au/en/life-in-australia/prepare",
+          status: false
+        },
+        {
+          id: 2,
+          title: "Get a SIM Card",
+          description:
+            "Mobile phone services in Australia are provided by large networks such as Telstra, Optus and Vodafone. You can purchase a prepaid or post‑paid SIM from supermarkets or phone shops. You'll need ID and an Australian address to register your SIM card【439746621618100†L441-L470】.",
+          requiredDocs: ["Passport", "Australian address", "Email address"],
+          estimatedTime: "15–30 minutes",
+          link: "https://www.studyaustralia.gov.au/en/life-in-australia/phones-banking/sim-cards",
+          status: false
+        },
+        {
+          id: 3,
+          title: "Open a Bank Account",
+          description:
+            "Open an Australian bank account soon after arriving so you can get paid and pay bills. You'll generally need your passport, proof of address and student ID. It's easiest to open a bank account within six weeks of arriving【439746621618100†L127-L142】.",
+          requiredDocs: ["Passport", "Proof of address", "Student ID"],
+          estimatedTime: "30–60 minutes",
+          link: "https://www.studyaustralia.gov.au/en/life-in-australia/phones-banking/banking",
+          status: false
+        },
+        {
+          id: 4,
+          title: "Apply for a Tax File Number (TFN)",
+          description:
+            "A Tax File Number (TFN) is required to work in Australia and ensures you pay the right amount of tax. You can apply online for free through the Australian Taxation Office. Keep your TFN confidential【439746621618100†L230-L245】.",
+          requiredDocs: ["Passport", "Proof of identity"],
+          estimatedTime: "30 minutes to apply",
+          link: "https://www.ato.gov.au/Individuals/International-tax-for-individuals/Working-in-Australia/", 
+          status: false
+        },
+        {
+          id: 5,
+          title: "Get Overseas Student Health Cover (OSHC)",
+          description:
+            "International students must maintain Overseas Student Health Cover (OSHC) for the duration of their visa. OSHC helps pay for doctor visits, hospital treatment and limited pharmaceuticals, but it doesn’t cover dental or optometry【439746621618100†L471-L500】.",
+          requiredDocs: ["Passport", "Visa", "Credit card"],
+          estimatedTime: "30 minutes",
+          link: "https://www.studyaustralia.gov.au/en/study/overseas-student-health-cover", 
+          status: false
+        },
+        {
+          id: 6,
+          title: "Set up Public Transport",
+          description:
+            "In Melbourne, you'll use a Myki card to access trains, trams and buses. Purchase and top up your Myki at stations, shops or online. The free City Circle tram and City Loop make it easy to explore central Melbourne【439746621618100†L261-L276】.",
+          requiredDocs: ["Credit/debit card"],
+          estimatedTime: "15 minutes",
+          link: "https://www.ptv.vic.gov.au/tickets/myki/", 
+          status: false
+        },
+        {
+          id: 7,
+          title: "Find Accommodation",
+          description:
+            "Choose from on‑campus halls, homestay, private rentals or share houses. Rental properties often require a bond and references. Inspect properties before signing a lease and know your rights as a tenant【439746621618100†L113-L126】.",
+          requiredDocs: ["Passport", "Reference letters", "Proof of income"],
+          estimatedTime: "2–4 weeks",
+          link: "https://www.studyaustralia.gov.au/en/life-in-australia/accommodation", 
+          status: false
+        },
+        {
+          id: 8,
+          title: "Search for a Job",
+          description:
+            "Prepare an Australian‑style resume and search for casual or part‑time roles on job boards, university career portals and local businesses. Make sure you have a TFN and understand your rights at work. Volunteering or internships can help build experience.",
+          requiredDocs: ["Resume", "TFN", "Student visa"],
+          estimatedTime: "1–4 weeks",
+          link: "https://www.fairwork.gov.au/", 
+          status: false
+        },
+        {
+          id: 9,
+          title: "Stay Safe",
+          description:
+            "Melbourne is generally safe, but exercise common sense: keep valuables secure, avoid deserted areas at night, and call 000 in emergencies. Familiarise yourself with local laws and safety services.",
+          requiredDocs: [],
+          estimatedTime: "Ongoing",
+          link: "https://www.police.vic.gov.au/", 
+          status: false
+        },
+        {
+          id: 10,
+          title: "Groceries & Essentials",
+          description:
+            "Groceries are a major part of your living expenses. Shop at supermarkets like Coles, Woolworths and ALDI or local markets. Follow the 50/30/20 budgeting rule: 50% needs, 30% wants, 20% savings【439746621618100†L365-L392】.",
+          requiredDocs: [],
+          estimatedTime: "Weekly",
+          link: "https://www.studyaustralia.gov.au/en/life-in-australia/cost-of-living", 
+          status: false
+        },
+        {
+          id: 11,
+          title: "Create a Budget",
+          description:
+            "Plan your living expenses by listing rent, transport, groceries and entertainment. Use the cost‑of‑living calculator to estimate how much you'll spend and track your expenses. Try to save a little each week【439746621618100†L365-L392】.",
+          requiredDocs: [],
+          estimatedTime: "Ongoing",
+          link: "https://www.studyaustralia.gov.au/en/life-in-australia/cost-of-living", 
+          status: false
+        }
+      ];
+
+      function App() {
+        const [tasks, setTasks] = useState([]);
+
+        // Load tasks and saved statuses from localStorage on mount
+        useEffect(() => {
+          // Get saved status from localStorage
+          const saved = window.localStorage.getItem('newstart-tasks');
+          let parsed = null;
+          try {
+            parsed = saved ? JSON.parse(saved) : null;
+          } catch (e) {
+            parsed = null;
+          }
+          if (parsed && Array.isArray(parsed)) {
+            // merge statuses with initial tasks
+            const merged = initialTasks.map(task => {
+              const found = parsed.find(t => t.id === task.id);
+              return found ? { ...task, status: found.status } : task;
+            });
+            setTasks(merged);
+          } else {
+            setTasks(initialTasks);
+          }
+        }, []);
+
+        // Save statuses to localStorage whenever tasks change
+        useEffect(() => {
+          if (tasks.length > 0) {
+            const save = tasks.map(({ id, status }) => ({ id, status }));
+            window.localStorage.setItem('newstart-tasks', JSON.stringify(save));
+          }
+        }, [tasks]);
+
+        // Toggle task completion
+        const toggleStatus = id => {
+          setTasks(prev => prev.map(t => (t.id === id ? { ...t, status: !t.status } : t)));
+        };
+
+        return (
+          React.createElement('div', { className: 'flex flex-col gap-4' },
+            tasks.map(task => (
+              React.createElement('div', {
+                key: task.id,
+                className: `bg-white shadow-md rounded-lg p-4 flex flex-col` + (task.status ? ' opacity-70' : '')
+              },
+                React.createElement('div', { className: 'flex justify-between items-center' },
+                  React.createElement('h2', { className: 'text-xl font-semibold' }, task.title),
+                  React.createElement('input', {
+                    type: 'checkbox',
+                    checked: task.status,
+                    onChange: () => toggleStatus(task.id),
+                    className: 'h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded'
+                  })
+                ),
+                React.createElement('p', { className: 'mt-2 text-sm text-gray-700' }, task.description),
+                task.requiredDocs && task.requiredDocs.length > 0 && (
+                  React.createElement('div', { className: 'mt-2' },
+                    React.createElement('span', { className: 'font-medium' }, 'Required Documents:'),
+                    React.createElement('ul', { className: 'list-disc list-inside' },
+                      task.requiredDocs.map((doc, idx) => React.createElement('li', { key: idx }, doc))
+                    )
+                  )
+                ),
+                React.createElement('div', { className: 'mt-2 flex flex-wrap text-sm' },
+                  React.createElement('span', { className: 'mr-4' },
+                    React.createElement('strong', null, 'Estimated time:'), ' ', task.estimatedTime
+                  ),
+                    React.createElement('a', {
+                      href: task.link,
+                      target: '_blank',
+                      rel: 'noopener noreferrer',
+                      className: 'text-blue-600 hover:underline'
+                    }, 'Official link')
+                )
+              ))
+            ))
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById('root')).render(React.createElement(App));
+    </script>
+  </body>
+</html>
